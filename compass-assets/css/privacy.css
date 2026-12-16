@@ -1,0 +1,20 @@
+@font-face{font-family:Manrope;src:url(../fonts/manrope-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Readex;src:url(../fonts/readex-arabic.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{--paper:#eef0ec;--ink:#05202c;--muted:#33505d;--gold:#80581a;--gold-light:#e7c887;--line:#ccd4cc;--navy:#03141d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 Manrope,Readex,system-ui,sans-serif}
+[lang=ar]{font-family:Readex,Manrope,system-ui,sans-serif}a{color:var(--ink);text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:2px solid #a3722b;outline-offset:5px}
+.wrap{width:min(100% - 36px,900px);margin-inline:auto}.bar{background:var(--navy);color:var(--paper)}
+.bar .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;min-height:75px}
+.bar a,.site-footer a{color:inherit}.brand img{display:block;width:162px;height:auto;max-height:44px;object-fit:contain}
+.hero{background:linear-gradient(140deg,#03141d,#07222f);color:var(--paper);padding:clamp(40px,8vw,85px) 0 42px}
+.hero h1{font-size:clamp(38px,7vw,67px);line-height:1.05;margin:.28em 0 .22em;letter-spacing:-.045em}
+.hero p{max-width:64ch;margin:0 0 14px;color:#cfdbdd}.hero a{color:var(--gold-light)}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.76rem;font-weight:800;color:var(--gold-light)!important}
+nav.jumps{display:flex;gap:12px 20px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+.policy{padding:22px 0 12px}.policy h2{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.25;margin:20px 0}
+.policy section{border-top:1px solid var(--line);padding:19px 0}.policy h3{font-size:1.13rem;margin:0 0 7px;color:var(--gold)}
+.policy p{margin:0;max-width:75ch}.policy p+p{margin-top:8px}
+#ar{padding-top:25px;border-top:2px solid var(--line)}.site-footer{background:var(--navy);color:var(--paper);margin-top:30px;padding:22px 0}
+.site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:500px){.brand img{width:126px}.bar .wrap{min-height:62px}.hero .wrap{width:calc(100% - 36px)}}
