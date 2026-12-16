@@ -19,6 +19,28 @@
 <link rel="apple-touch-icon" href="compass-assets/favicon.png">
 <link rel="preload" as="image" href="compass-assets/kb4ud-screen-obligations.webp">
 <link rel="stylesheet" href="compass-assets/css/site.css">
+<script>
+(function () {
+  // Reloading the main URL starts at the hero, without changing section links
+  // or the browser's Back/Forward restoration.
+  if (location.hash) return;
+  var nav = performance.getEntriesByType("navigation")[0];
+  if (!nav || nav.type !== "reload") return;
+  var interacted = false;
+  function cancelReset() { interacted = true; }
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (event) {
+    window.addEventListener(event, cancelReset, { once: true, passive: true });
+  });
+  function reset() {
+    if (!interacted && !location.hash) window.scrollTo(0, 0);
+  }
+  document.addEventListener("DOMContentLoaded", reset, { once: true });
+  window.addEventListener("pageshow", function () {
+    reset();
+    window.requestAnimationFrame(reset);
+  }, { once: true });
+})();
+</script>
 <script src="compass-assets/js/boot.js"></script>
 <!-- Compass Engine Test: Studio Edition base + Codex brain/mark WebGL element; compass form rebuilt from the same particles. See compass-assets/COMPASS_SOURCE.md -->
 </head>
