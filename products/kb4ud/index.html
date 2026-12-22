@@ -10,17 +10,18 @@
   <meta property="og:title" content="KB4UD | Know Before You Decide" />
   <meta property="og:description" content="A personal finance decision-support app that helps users understand their money before spending decisions." />
   <meta property="og:url" content="https://decisionleaders.org/products/kb4ud/" />
+  <meta property="og:image" content="https://decisionleaders.org/compass-assets/kb4ud-impact/installments-en.webp" />
   <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://decisionleaders.org/products/kb4ud/" />
-  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/compass-assets/kb4ud-impact/icon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/site.css" />
   <script src="/assets/js/site.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+<body class="kb4ud-localized">
+  <a class="skip-link" href="#main-content" data-en="Skip to content" data-ar="انتقل إلى المحتوى">Skip to content</a>
   <header class="site-header">
     <div class="container header-shell">
       <a class="brand-logo" href="/" aria-label="Decision Leaders home">
@@ -31,73 +32,65 @@
         </span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
-        <span class="sr-only">Open navigation</span>
+        <span class="sr-only" data-en="Open navigation" data-ar="افتح القائمة">Open navigation</span>
         <span></span>
         <span></span>
         <span></span>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="/">Home</a>
-        <a href="/products/" aria-current="page">Products</a>
-        <a href="/#individuals">For Individuals</a>
-        <a href="/#organizations">For Organizations</a>
-        <a href="/#about">About</a>
-        <a href="/contact/">Contact</a>
-        <a class="button button-primary nav-cta" href="/products/">Explore Products</a>
+        <a href="/" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a href="/products/" aria-current="page" data-en="Products" data-ar="المنتجات">Products</a>
+        <a href="/#individuals" data-en="For Individuals" data-ar="للأفراد">For Individuals</a>
+        <a href="/#organizations" data-en="For Organizations" data-ar="للمؤسسات">For Organizations</a>
+        <a href="/#about" data-en="About" data-ar="عن الشركة">About</a>
+        <a href="/contact/" data-en="Contact" data-ar="تواصل معنا">Contact</a>
+        <a class="button button-primary nav-cta" href="/products/" data-en="Explore Products" data-ar="استكشف المنتجات">Explore Products</a>
       </nav>
-      <a class="button button-primary header-cta" href="/products/">Explore Products</a>
+      <button id="kb4udLangBtn" class="kb4ud-language-toggle" type="button" aria-label="التبديل إلى العربية">عربي</button>
+      <a class="button button-primary header-cta" href="/products/" data-en="Explore Products" data-ar="استكشف المنتجات">Explore Products</a>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="page-hero product-page-hero">
+    <section class="page-hero product-page-hero kb4ud-product-hero">
       <div class="container product-hero-grid">
         <div class="reveal">
-          <p class="eyebrow">Decision Leaders product</p>
+          <p class="eyebrow" data-en="Decision Leaders product" data-ar="أحد منتجات Decision Leaders">Decision Leaders product</p>
+          <img class="kb4ud-site-mark" src="/compass-assets/kb4ud-impact/icon.png" width="512" height="512" alt="">
           <h1>KB4UD</h1>
-          <p class="product-tagline">Know Before You Decide</p>
-          <p class="page-lead">A personal finance decision-support app that helps you understand your money, commitments, budgets, and future financial scenarios before making spending decisions.</p>
+          <p class="product-tagline" data-en="Know Before You Decide" data-ar="اعرف قبل ما تقرر">Know Before You Decide</p>
+          <p class="page-lead" data-en="A personal finance decision-support app that helps you understand your money, commitments, budgets, and future financial scenarios before making spending decisions." data-ar="تطبيق لإدارة المال الشخصي ودعم القرار، يساعدك على فهم أموالك والتزاماتك وميزانيتك والسيناريوهات المالية المستقبلية قبل اتخاذ قرارات الإنفاق.">A personal finance decision-support app that helps you understand your money, commitments, budgets, and future financial scenarios before making spending decisions.</p>
           <div class="hero-actions" id="google-play">
-            <a class="button button-primary" href="https://play.google.com/store/apps/details?id=com.mohammedkamal.kb4ydapp" data-google-play-link>Get it on Google Play</a>
-            <a class="button button-secondary" href="/kb4ud/privacy/">KB4UD Privacy Policy</a>
+            <a class="button button-primary" href="https://play.google.com/store/apps/details?id=com.mohammedkamal.kb4ydapp" data-google-play-link data-en="Get it on Google Play" data-ar="نزّل التطبيق من Google Play">Get it on Google Play</a>
+            <a class="button button-secondary" href="/kb4ud/privacy/" data-en="KB4UD Privacy Policy" data-ar="سياسة خصوصية KB4UD">KB4UD Privacy Policy</a>
           </div>
         </div>
-        <div class="product-stage reveal" aria-hidden="true">
-          <div class="stage-header">
-            <span>KB4UD</span>
-            <span>Personal decision support</span>
-          </div>
-          <div class="stage-card">
-            <div class="stage-row">
-              <span>Money</span>
-              <span>Budgets</span>
-              <span>Commitments</span>
-            </div>
-            <div class="stage-purchase">Review impact before a purchase decision.</div>
-          </div>
-        </div>
+        <figure class="kb4ud-product-visual reveal">
+          <img src="/compass-assets/kb4ud-impact/home-hero.webp" data-src-en="/compass-assets/kb4ud-impact/home-hero.webp" data-src-ar="/compass-assets/kb4ud-impact/home-hero-ar.webp" data-alt-en="A phone showing available money and the 120-month forecast in the updated KB4UD Android interface" data-alt-ar="هاتف يعرض الرصيد المتاح والتوقع المالي حتى 120 شهرًا في تطبيق KB4UD لأندرويد" width="810" height="1440" alt="A phone showing available money and the 120-month forecast in the updated KB4UD Android interface">
+          <figcaption data-en="Android update preview · sample data" data-ar="معاينة تحديث أندرويد · بيانات تجريبية">Android update preview · sample data</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="section products-band" aria-labelledby="helps-title">
       <div class="container">
         <div class="section-intro reveal">
-          <p class="eyebrow">What KB4UD helps with</p>
-          <h2 id="helps-title">Financial decisions need context before action.</h2>
-          <p>KB4UD is designed to make personal finance inputs easier to read, compare, and use before everyday spending choices.</p>
+          <p class="eyebrow" data-en="What KB4UD helps with" data-ar="كيف يساعدك KB4UD">What KB4UD helps with</p>
+          <h2 id="helps-title" data-en="Financial decisions need context before action." data-ar="القرارات المالية تحتاج إلى صورة واضحة قبل التنفيذ.">Financial decisions need context before action.</h2>
+          <p data-en="KB4UD is designed to make personal finance inputs easier to read, compare, and use before everyday spending choices." data-ar="يساعدك KB4UD على قراءة بياناتك المالية ومقارنتها والاستفادة منها قبل اتخاذ قرارات الإنفاق اليومية.">KB4UD is designed to make personal finance inputs easier to read, compare, and use before everyday spending choices.</p>
         </div>
         <div class="support-grid">
           <article class="support-card reveal">
-            <h3>Financial clarity</h3>
-            <p>Bring income, expenses, debts, and commitments into a clearer view of your financial position.</p>
+            <h3 data-en="Financial clarity" data-ar="وضوح مالي">Financial clarity</h3>
+            <p data-en="Bring income, expenses, debts, and commitments into a clearer view of your financial position." data-ar="اجمع الدخل والنفقات والديون والالتزامات للحصول على صورة أوضح لوضعك المالي.">Bring income, expenses, debts, and commitments into a clearer view of your financial position.</p>
           </article>
           <article class="support-card reveal">
-            <h3>Forecasting</h3>
-            <p>Explore future financial scenarios before a decision changes what comes next.</p>
+            <h3 data-en="Forecasting" data-ar="التوقع المالي">Forecasting</h3>
+            <p data-en="Explore projected balances and future financial scenarios for up to 120 months." data-ar="استعرض سيناريوهاتك المالية لمدة تصل إلى 120 شهرًا قبل اتخاذ القرار.">Explore projected balances and future financial scenarios for up to 120 months.</p>
           </article>
           <article class="support-card reveal">
-            <h3>Commitments</h3>
-            <p>Track the obligations and installments that shape available room for new choices.</p>
+            <h3 data-en="Commitments" data-ar="الالتزامات">Commitments</h3>
+            <p data-en="Track the obligations and installments that shape available room for new choices." data-ar="تابع الالتزامات والأقساط التي تحدد المساحة المتاحة لقرارات جديدة.">Track the obligations and installments that shape available room for new choices.</p>
           </article>
         </div>
       </div>
@@ -106,20 +99,20 @@
     <section class="section" aria-label="KB4UD capability details">
       <div class="container signal-grid">
         <article class="product-signal-card reveal">
-          <h2>Budgets</h2>
-          <p>See budget awareness in the same decision context as spending behavior and commitments.</p>
+          <h2 data-en="Budgets" data-ar="الميزانيات">Budgets</h2>
+          <p data-en="See budget awareness in the same decision context as spending behavior and commitments." data-ar="تابع ميزانيتك ضمن نفس سياق الإنفاق والالتزامات.">See budget awareness in the same decision context as spending behavior and commitments.</p>
         </article>
         <article class="product-signal-card reveal">
-          <h2>Purchase Assistant</h2>
-          <p>Evaluate a purchase with a clearer view of its impact before you commit.</p>
+          <h2 data-en="Purchase Assistant" data-ar="مساعد الشراء">Purchase Assistant</h2>
+          <p data-en="Evaluate a purchase with a clearer view of its impact before you commit." data-ar="قيّم أثر عملية الشراء قبل الالتزام بها.">Evaluate a purchase with a clearer view of its impact before you commit.</p>
         </article>
         <article class="product-signal-card reveal">
-          <h2>Future scenarios</h2>
-          <p>Turn personal financial inputs into forward-looking visibility instead of isolated numbers.</p>
+          <h2 data-en="Future scenarios" data-ar="السيناريوهات المستقبلية">Future scenarios</h2>
+          <p data-en="Turn personal financial inputs into forward-looking visibility instead of isolated numbers." data-ar="حوّل بياناتك المالية الشخصية إلى رؤية للمستقبل بدلًا من أرقام متفرقة.">Turn personal financial inputs into forward-looking visibility instead of isolated numbers.</p>
         </article>
         <article class="product-signal-card reveal">
-          <h2>Privacy-focused experience</h2>
-          <p>Review the KB4UD privacy policy to understand how the product handles user information.</p>
+          <h2 data-en="Privacy-focused experience" data-ar="تجربة تراعي الخصوصية">Privacy-focused experience</h2>
+          <p data-en="Review the KB4UD privacy policy to understand how the product handles user information." data-ar="راجع سياسة خصوصية KB4UD لفهم كيفية تعامل التطبيق مع معلومات المستخدمين.">Review the KB4UD privacy policy to understand how the product handles user information.</p>
         </article>
       </div>
     </section>
@@ -127,11 +120,11 @@
     <section class="privacy-callout reveal" aria-labelledby="privacy-title">
       <div class="container privacy-callout-shell">
         <div>
-          <p class="eyebrow">Privacy</p>
-          <h2 id="privacy-title">Privacy guidance for KB4UD stays close to the product.</h2>
-          <p>The KB4UD privacy policy remains available for users and store review needs.</p>
+          <p class="eyebrow" data-en="Privacy" data-ar="الخصوصية">Privacy</p>
+          <h2 id="privacy-title" data-en="Privacy guidance for KB4UD stays close to the product." data-ar="سياسة خصوصية KB4UD متاحة دائمًا.">Privacy guidance for KB4UD stays close to the product.</h2>
+          <p data-en="The KB4UD privacy policy remains available for users and store review needs." data-ar="تظل سياسة الخصوصية متاحة للمستخدمين ومتطلبات مراجعة المتجر.">The KB4UD privacy policy remains available for users and store review needs.</p>
         </div>
-        <a class="button button-secondary" href="/kb4ud/privacy/">Open KB4UD Privacy Policy</a>
+        <a class="button button-secondary" href="/kb4ud/privacy/" data-en="Open KB4UD Privacy Policy" data-ar="افتح سياسة خصوصية KB4UD">Open KB4UD Privacy Policy</a>
       </div>
     </section>
   </main>
@@ -145,25 +138,25 @@
             <span class="logo-wordmark">Decision Leaders</span>
           </span>
         </a>
-        <p>Decision Intelligence Tools</p>
-        <p>Premium digital tools for smarter personal and business decisions.</p>
+        <p data-en="Decision Intelligence Tools" data-ar="أدوات ذكاء القرار">Decision Intelligence Tools</p>
+        <p data-en="Premium digital tools for smarter personal and business decisions." data-ar="أدوات رقمية متقدمة لاتخاذ قرارات شخصية وتجارية أذكى.">Premium digital tools for smarter personal and business decisions.</p>
       </div>
       <div>
-        <h2>Products</h2>
+        <h2 data-en="Products" data-ar="المنتجات">Products</h2>
         <a href="/products/kb4ud/">KB4UD</a>
       </div>
       <div>
-        <h2>Company</h2>
-        <a href="/#about">About</a>
-        <a href="/contact/">Contact</a>
+        <h2 data-en="Company" data-ar="الشركة">Company</h2>
+        <a href="/#about" data-en="About" data-ar="عن الشركة">About</a>
+        <a href="/contact/" data-en="Contact" data-ar="تواصل معنا">Contact</a>
       </div>
       <div>
-        <h2>Legal</h2>
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/kb4ud/privacy/">KB4UD Privacy Policy</a>
+        <h2 data-en="Legal" data-ar="القانونية">Legal</h2>
+        <a href="/privacy/" data-en="Privacy Policy" data-ar="سياسة الخصوصية">Privacy Policy</a>
+        <a href="/kb4ud/privacy/" data-en="KB4UD Privacy Policy" data-ar="سياسة خصوصية KB4UD">KB4UD Privacy Policy</a>
       </div>
     </div>
-    <div class="container footer-meta">&copy; 2026 Decision Leaders. All rights reserved.</div>
+    <div class="container footer-meta" data-en="© 2026 Decision Leaders. All rights reserved." data-ar="© 2026 Decision Leaders. جميع الحقوق محفوظة.">&copy; 2026 Decision Leaders. All rights reserved.</div>
   </footer>
 </body>
 </html>

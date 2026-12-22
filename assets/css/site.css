@@ -1531,3 +1531,19 @@ ul {
     transform: none;
   }
 }
+
+.kb4ud-site-mark{display:block;width:70px;height:70px;border-radius:22%;margin:0 0 16px;box-shadow:0 10px 24px #0a4d4433}
+.kb4ud-product-visual{margin:0;justify-self:center;width:min(100%,310px);color:inherit;text-align:center}
+.kb4ud-product-visual img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 22px 55px #102a2e35}
+.kb4ud-product-visual figcaption{font-size:.82rem;margin-top:10px}
+
+@media(min-width:940px){.kb4ud-product-hero .product-hero-grid{grid-template-columns:minmax(0,1fr) minmax(260px,.66fr);gap:clamp(28px,5vw,72px)}.kb4ud-product-visual{width:min(100%,310px,max(240px,calc(50vh - 100px)))}}
+
+/* KB4UD product language switch and local Arabic typeface. */
+@font-face{font-family:"KB-Arabic";src:url(../../compass-assets/fonts/readex-arabic.woff2) format("woff2");font-display:swap;}
+html[lang="ar"] .kb4ud-localized,html[lang="ar"] .kb4ud-localized h1,html[lang="ar"] .kb4ud-localized h2,html[lang="ar"] .kb4ud-localized h3{font-family:"KB-Arabic","Inter",Arial,sans-serif;line-height:1.6}
+.kb4ud-localized .header-shell{grid-template-columns:minmax(190px,1fr) auto auto auto;gap:clamp(10px,1.3vw,22px)}
+.kb4ud-language-toggle{width:52px;min-height:42px;border:1px solid var(--gold-line);color:var(--text);background:transparent;border-radius:var(--radius);font-weight:600;cursor:pointer;}
+.kb4ud-localized .site-nav{gap:clamp(13px,1.5vw,24px)}
+@media(max-width:1120px){.kb4ud-localized .header-shell{grid-template-columns:minmax(0,1fr) auto auto}.kb4ud-language-toggle{grid-row:1;grid-column:2}.kb4ud-localized .nav-toggle{grid-row:1;grid-column:3}}
+@media(max-width:390px){.kb4ud-localized .logo-wordmark{font-size:14px}.kb4ud-localized .header-shell{gap:8px}.kb4ud-language-toggle{width:43px}.kb4ud-localized .nav-toggle{width:42px;height:42px}}

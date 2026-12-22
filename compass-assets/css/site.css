@@ -308,7 +308,7 @@ html[dir="rtl"] .stat-big b{direction:ltr;text-align:right}
 .product.kb .p-second{bottom:-44px;inset-inline-start:-26px;transform:rotate(-3deg)}
 .product.tr .p-second{bottom:-44px;inset-inline-end:-26px;transform:rotate(3deg)}
 .p-brand{height:64px;width:auto;margin-bottom:22px}
-.kb-app-logo{aspect-ratio:652/630;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(64,92,255,.30))}
+.kb-app-logo{aspect-ratio:1;object-fit:contain;border-radius:22%;filter:drop-shadow(0 12px 24px rgba(6,74,67,.30))}
 .p-brand.wide{height:46px}
 .p-kicker{display:flex;align-items:center;gap:14px;font-size:13.5px;font-weight:700;color:var(--ink2)}
 .p-kicker .num{font-family:"Manrope";color:var(--gold);font-weight:800}
@@ -331,20 +331,14 @@ html[dir="ltr"] .feat li:hover{transform:translateX(4px)}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 2.2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 
-/* KB4UD phone — a real handset built in CSS (titanium frame, equal
-   bezels, side keys) holding the app's own screen. The screen asset is
-   the exact 446×1010 screen area cropped from the commitments store
-   artwork, and the screen box keeps that same 446:1010 ratio, so the
-   interface is never stretched, squeezed or re-cropped: text, figures
-   and the progress ring keep their true proportions.
-   Provenance: assets/KB4UD_SOURCE.md */
-.kb-phone-stage{position:absolute;inset-inline-end:clamp(18px,3vw,42px);bottom:clamp(22px,3vw,38px);width:min(252px,20.5vw,calc((64vh - 72px)*.459));z-index:6;will-change:transform,opacity;container-type:inline-size}
-.kb-phone-stage::before{content:"";position:absolute;left:50%;bottom:-7%;width:118%;aspect-ratio:2.6;border-radius:50%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(2,10,18,.52),rgba(64,52,180,.20) 52%,transparent 72%);filter:blur(14px);pointer-events:none;z-index:-1}
+/* KB4UD handset with a native 9:16 Android capture, preserving screen proportions. */
+.kb-phone-stage{position:absolute;inset-inline-end:clamp(18px,3vw,42px);bottom:clamp(22px,3vw,38px);width:min(252px,20.5vw,calc((64vh - 72px)*.48));z-index:6;will-change:transform,opacity;container-type:inline-size}
+.kb-phone-stage::before{content:"";position:absolute;left:50%;bottom:-7%;width:118%;aspect-ratio:2.6;border-radius:50%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(2,10,18,.52),rgba(30,116,105,.24) 52%,transparent 72%);filter:blur(14px);pointer-events:none;z-index:-1}
 /* the handset rests still in the scene — a steady, pressable object;
    its life comes from the scroll entrance, parallax and hover lift */
 .kb-phone-float{position:relative}
-/* the handset body: 459:1000 is a true modern phone ratio (~19.6:9) */
-.kb-phone{display:block;width:100%;aspect-ratio:459/1000;position:relative;padding:0;min-height:0;cursor:pointer;border-radius:32px;border-radius:13cqw;background:linear-gradient(148deg,#4a525e 0%,#1a1f27 22%,#05070b 48%,#11161e 72%,#39424e 100%);box-shadow:26px 34px 56px rgba(0,0,0,.46),-8px 14px 38px rgba(1,6,14,.38),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 2px rgba(0,0,0,.75),inset 1px 0 1px rgba(255,255,255,.14),inset -1px 0 1px rgba(255,255,255,.10);transition:transform .6s var(--ease),box-shadow .6s var(--ease);-webkit-tap-highlight-color:transparent}
+/* The handset frame fits the 9:16 native screen and even bezels. */
+.kb-phone{display:block;width:100%;aspect-ratio:48/100;position:relative;padding:0;min-height:0;cursor:pointer;border-radius:32px;border-radius:13cqw;background:linear-gradient(148deg,#4a525e 0%,#1a1f27 22%,#05070b 48%,#11161e 72%,#39424e 100%);box-shadow:26px 34px 56px rgba(0,0,0,.46),-8px 14px 38px rgba(1,6,14,.38),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 2px rgba(0,0,0,.75),inset 1px 0 1px rgba(255,255,255,.14),inset -1px 0 1px rgba(255,255,255,.10);transition:transform .6s var(--ease),box-shadow .6s var(--ease);-webkit-tap-highlight-color:transparent}
 .kb-phone:hover{transform:translateY(-6px) scale(1.015);box-shadow:30px 44px 68px rgba(0,0,0,.52),-9px 18px 44px rgba(1,6,14,.42),inset 0 0 0 1px rgba(255,255,255,.26),inset 0 1px 1px rgba(255,255,255,.5),inset 0 -1px 2px rgba(0,0,0,.75),inset 1px 0 1px rgba(255,255,255,.16),inset -1px 0 1px rgba(255,255,255,.12)}
 .kb-phone:focus-visible{transform:translateY(-6px) scale(1.015);outline:2px solid var(--gold2);outline-offset:5px}
 /* physical side keys, on the handset's own right edge in both languages */
@@ -353,14 +347,14 @@ html[dir="ltr"] .feat li:hover{transform:translateX(4px)}
 .kb-phone-key-power{top:31.5%;height:8.5%}
 /* the screen: inset by one equal bezel on every side (3.4% of the
    handset width), which leaves a 93.2 × 211 box — the crop's own ratio */
-.kb-phone-screen{position:absolute;inset:8px;inset:3.4cqw;display:block;overflow:hidden;border-radius:24px;border-radius:9.6cqw;background:#07051f;box-shadow:0 0 0 1px rgba(0,0,0,.9),0 0 0 2px rgba(255,255,255,.05);pointer-events:none}
-.kb-phone-screen img{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.kb-phone-screen{position:absolute;inset:8px;inset:3.4cqw;display:block;overflow:hidden;border-radius:24px;border-radius:9.6cqw;background:#101817;box-shadow:0 0 0 1px rgba(0,0,0,.9),0 0 0 2px rgba(255,255,255,.05);pointer-events:none}
+.kb-phone-screen img{width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
 /* a whisper of glass sheen, kept off the figures */
 .kb-phone-screen::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.04) 26%,transparent 44%);pointer-events:none}
 
 /* KB4UD app-image gallery */
 body.gallery-open{overflow:hidden}
-.kb-gallery{position:fixed;inset:0;z-index:300;width:min(820px,calc(100vw - 32px));height:min(920px,calc(100svh - 32px));max-width:none;max-height:none;margin:auto;padding:0;border:1px solid rgba(231,200,135,.30);border-radius:clamp(20px,3vw,34px);background:radial-gradient(46vw 46vw at 82% -10%,rgba(99,75,255,.22),transparent 60%),radial-gradient(38vw 38vw at 8% 108%,rgba(201,154,75,.16),transparent 62%),#041722;color:var(--on-dark);box-shadow:0 50px 140px rgba(0,0,0,.62);overflow:hidden}
+.kb-gallery{position:fixed;inset:0;z-index:300;width:min(820px,calc(100vw - 32px));height:min(920px,calc(100svh - 32px));max-width:none;max-height:none;margin:auto;padding:0;border:1px solid rgba(231,200,135,.30);border-radius:clamp(20px,3vw,34px);background:radial-gradient(46vw 46vw at 82% -10%,rgba(33,117,105,.25),transparent 60%),radial-gradient(38vw 38vw at 8% 108%,rgba(201,154,75,.16),transparent 62%),#041722;color:var(--on-dark);box-shadow:0 50px 140px rgba(0,0,0,.62);overflow:hidden}
 .kb-gallery::backdrop{background:rgba(1,10,16,.84);backdrop-filter:blur(10px);animation:kbBackdrop .35s ease-out}
 @keyframes kbBackdrop{from{background:rgba(1,10,16,0)}}
 .kb-gallery-backdrop{position:fixed;inset:0;z-index:-1;background:rgba(1,10,16,.84);backdrop-filter:blur(10px);animation:kbBackdrop .35s ease-out}
@@ -382,7 +376,7 @@ html[dir="rtl"] .kb-gallery-arrow svg{transform:scaleX(-1)}
 .kb-gallery-foot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:18px}
 .kb-gallery-caption{font-size:17px;font-weight:700;line-height:1.55}
 .kb-gallery-thumbs{display:flex;gap:10px;justify-content:center}
-.kb-gallery-thumb{width:54px;aspect-ratio:2/3;padding:0;min-height:0;border-radius:10px;overflow:hidden;border:2px solid transparent;opacity:.55;transition:opacity .35s,border-color .35s,transform .45s var(--ease)}
+.kb-gallery-thumb{width:clamp(35px,6.5vw,49px);aspect-ratio:9/16;padding:0;min-height:0;border-radius:10px;overflow:hidden;border:2px solid transparent;opacity:.55;transition:opacity .35s,border-color .35s,transform .45s var(--ease)}
 .kb-gallery-thumb img{width:100%;height:100%;object-fit:cover}
 .kb-gallery-thumb:hover{opacity:.9;transform:translateY(-2px)}
 .kb-gallery-thumb[aria-current="true"]{opacity:1;border-color:var(--gold2);transform:translateY(-2px)}
@@ -768,7 +762,7 @@ html[dir="ltr"] .tri-project .tri-go{transform:scaleX(-1)}
   .product.kb .p-second{inset-inline-start:-6px}
   .product.tr .p-second{inset-inline-end:-6px}
   .p-second img{height:112px}
-  .kb-phone-stage{width:162px;inset-inline-end:12px;bottom:30px}
+  .kb-phone-stage{width:140px;inset-inline-end:12px;bottom:30px}
   .kb-gallery{width:calc(100vw - 20px);height:calc(100svh - 20px);border-radius:22px}
   .kb-gallery-shell{padding:14px;padding-bottom:max(14px,calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px))}
   .kb-gallery-brand{gap:10px}
@@ -958,3 +952,6 @@ html[lang="en"] .compass-controls #changeForm[data-form]:not([data-form="0"]) #s
 }
 @media print{.compass-controls{display:none!important}}
 
+
+.kb-caption-block{min-width:0}.kb-caption-block small{display:block;font-size:11px;line-height:1.4;color:#c1ddda}
+@media(max-width:700px){.kb-caption-block{grid-area:caption}}

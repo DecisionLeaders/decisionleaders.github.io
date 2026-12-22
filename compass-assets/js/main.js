@@ -594,7 +594,7 @@
       index = (next + thumbs.length) % thumbs.length;
       var thumb = thumbs[index];
       thumbs.forEach(function(t, i){ t.setAttribute("aria-current", String(i === index)); });
-      img.src = thumb.getAttribute("data-src");
+      img.src = thumb.getAttribute("data-src-" + lang);
       img.setAttribute("data-alt-ar", thumb.getAttribute("data-alt-ar"));
       img.setAttribute("data-alt-en", thumb.getAttribute("data-alt-en"));
       img.alt = thumb.getAttribute("data-alt-" + lang);
@@ -611,7 +611,13 @@
       }
     }
     syncGalleryLang = function(){
-      caption.textContent = thumbs[index].getAttribute("data-caption-" + lang);
+      var raw = phone.querySelector(".kb-phone-screen img");
+      if(raw) raw.src = raw.getAttribute("data-src-" + lang);
+      thumbs.forEach(function(t){
+        var mini = t.querySelector("img");
+        if(mini) mini.src = mini.getAttribute("data-src-" + lang);
+      });
+      showSlide(index, 1, false);
     };
 
     function cleanup(){
@@ -708,7 +714,7 @@
       ["pointerenter", "focus"].forEach(function(ev){
         el.addEventListener(ev, function(){
           if(warmed) return; warmed = true;
-          var pre = new Image(); pre.src = thumbs[1].getAttribute("data-src");
+          var pre = new Image(); pre.src = thumbs[1].getAttribute("data-src-" + lang);
         });
       });
     });
@@ -862,6 +868,8 @@
   var langBtn = document.getElementById("langBtn");
   function setLang(next){
     lang = next;
+    try { sessionStorage.setItem("dl-language", next); } catch(e) {}
+    try { if(window.parent !== window) window.parent.DLReviewLanguage = next; } catch(e) {}
     document.documentElement.lang = next;
     document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
     document.querySelectorAll("[data-ar]").forEach(function(el){
@@ -889,7 +897,10 @@
   }
   langBtn.addEventListener("click", function(){ setLang(lang === "ar" ? "en" : "ar"); });
 
-  setLang("en");
+  var remembered = "en";
+  try { remembered = sessionStorage.getItem("dl-language") || remembered; } catch(e) {}
+  try { if(window.parent !== window && window.parent.DLReviewLanguage) remembered = window.parent.DLReviewLanguage; } catch(e) {}
+  setLang(remembered === "ar" ? "ar" : "en");
   if(window.ScrollTrigger) setTimeout(function(){ ScrollTrigger.refresh(); }, 350);
 })();
 

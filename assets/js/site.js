@@ -68,3 +68,26 @@ if ("IntersectionObserver" in window) {
 } else {
   revealElements.forEach((element) => element.classList.add("is-visible"));
 }
+
+// Language preference is shared with the bilingual homepage; only KB4UD uses this product toggle.
+const kb4udLangBtn = document.getElementById("kb4udLangBtn");
+if(kb4udLangBtn){
+  let nextLang = "en";
+  try { nextLang = sessionStorage.getItem("dl-language") || nextLang; } catch(e) {}
+  try { if(window.parent !== window && window.parent.DLReviewLanguage) nextLang = window.parent.DLReviewLanguage; } catch(e) {}
+  const setProductLang = (lang) => {
+    const active = lang === "ar" ? "ar" : "en";
+    document.documentElement.lang = active;
+    document.documentElement.dir = active === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-ar][data-en]").forEach(el => el.textContent = el.getAttribute("data-" + active));
+    document.querySelectorAll("[data-src-ar][data-src-en]").forEach(el => { el.src = el.getAttribute("data-src-" + active); el.alt = el.getAttribute("data-alt-" + active); });
+    kb4udLangBtn.textContent = active === "ar" ? "EN" : "عربي";
+    kb4udLangBtn.setAttribute("aria-label", active === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    siteNav?.setAttribute("aria-label",active === "ar" ? "التنقل الرئيسي" : "Primary navigation");
+    document.title = active === "ar" ? "KB4UD | اعرف قبل ما تقرر" : "KB4UD | Know Before You Decide";
+    try { sessionStorage.setItem("dl-language", active); } catch(e) {}
+    try { if(window.parent !== window) window.parent.DLReviewLanguage = active; } catch(e) {}
+  };
+  kb4udLangBtn.addEventListener("click",()=>setProductLang(document.documentElement.lang === "ar" ? "en" : "ar"));
+  setProductLang(nextLang);
+}

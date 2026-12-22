@@ -18,3 +18,5 @@ nav.jumps{display:flex;gap:12px 20px;flex-wrap:wrap;padding:20px 0;border-bottom
 #ar{padding-top:25px;border-top:2px solid var(--line)}.site-footer{background:var(--navy);color:var(--paper);margin-top:30px;padding:22px 0}
 .site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media(max-width:500px){.brand img{width:126px}.bar .wrap{min-height:62px}.hero .wrap{width:calc(100% - 36px)}}
+
+.kb4ud-privacy-title{display:flex;align-items:center;flex-wrap:wrap;gap:14px}.kb4ud-policy-mark{width:56px;height:56px;border-radius:22%}
